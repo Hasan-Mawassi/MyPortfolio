@@ -186,7 +186,7 @@ export const projectsIntro = {
 //   Nothing downloads before Play.
 //   layout 'code' shows real excerpts instead, for a project with no screens: items { title, code, file?,
 //   caption?, wide?, wrap? (prose that wraps) }; steps: true numbers them as one sequence. top and bottom crop the browser bar baked into
-//   the recording; the item's own src is a poster cropped the same way.
+//   the recording; the item's own srcis a poster cropped the same way.
 const CLINIC = '/projects/SmartClinic/optimized'
 const CLINIC_DEMO = '/projects/SmartClinic/readme/demo'
 const PULSE = '/projects/PulseTrack/optimized'
