@@ -1,5 +1,8 @@
 // All portfolio content lives here. Edit this file to update the site.
 
+// The site's base path ('/' or '/MyPortfolio/' on GitHub Pages, set in vite.config.js). Every file in public/ is linked through it.
+const BASE = import.meta.env.BASE_URL
+
 export const profile = {
   name: 'Hasan Mawassi',
   short: 'Hasan',
@@ -10,10 +13,10 @@ export const profile = {
   phoneHref: 'tel:+96170126701',
   github: 'https://github.com/Hasan-Mawassi',
   linkedin: 'https://www.linkedin.com/in/hasan-mawassi/',
-  cv: '/Hasan-Mawassi-CV.pdf',
-  photo: '/hasan.jpg',
+  cv: `${BASE}Hasan-Mawassi-CV.pdf`,
+  photo: `${BASE}hasan.jpg`,
   // The workstation photo (16:9, 1672×941). The hero now shows the code editor; the contact scene still uses this image.
-  heroImage: '/hero/workstation.jpg',
+  heroImage: `${BASE}hero/workstation.jpg`,
 }
 
 export const stages = [
@@ -46,7 +49,7 @@ export const about = {
     'I’m Hasan Mawassi, a Software Engineer focused on building scalable applications, robust backend systems, and AI-powered solutions.',
   detail:
     'I studied computer science at LIU, and my first production system now serves more than 12,000 citizens in South Lebanon.',
-  portrait: '/hasan-cutout.webp',
+  portrait: `${BASE}hasan-cutout.webp`,
 }
 
 export const qualities = [
@@ -88,7 +91,7 @@ export const layers = [
     label: 'Interfaces',
     name: 'Frontend',
     summary: 'Dashboards, portals and patient apps people use every day.',
-    tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Redux'],
   },
   {
     id: 'backend',
@@ -109,7 +112,7 @@ export const layers = [
     label: 'Build and deploy',
     name: 'DevOps',
     summary: 'Containers, pipelines and cloud deploys.',
-    tools: ['Docker', 'AWS', 'Azure', 'GitHub Actions', 'CI/CD'],
+    tools: ['Docker', 'AWS', 'GitHub Actions', 'CI/CD'],
   },
 ]
 
@@ -153,14 +156,19 @@ export const experience = [
 // Education and training timeline, oldest first. current: still in progress (its dot pulses).
 export const education = [
   { title: 'The Complete Web Development Bootcamp', org: 'Udemy', date: 'Jun 2024', kind: 'Certificate' },
-  { title: 'BSc in Computer Science', org: 'Lebanese International University GPA 3.93/4', date: 'Mar 2025', kind: 'Degree' },
+  {
+    title: 'BSc in Computer Science',
+    org: 'Lebanese International University GPA 3.93/4',
+    date: 'Mar 2025',
+    kind: 'Degree',
+  },
   {
     title: 'Full Stack Software Engineer (3-month training)',
     org: 'SE Factory',
     date: 'May 2025',
     kind: 'Certificate',
   },
-  { title: 'Master 1 (M1)', org: 'Lebanese University', date: 'Sep 2026', kind: 'In progress', current: true },
+  { title: 'Masters Degree (M1)', org: 'Lebanese University', date: 'Sep 2026', kind: 'In progress', current: true },
 ]
 
 export const spoken = ['Arabic (native)', 'English (professional)']
@@ -187,12 +195,13 @@ export const projectsIntro = {
 //   layout 'code' shows real excerpts instead, for a project with no screens: items { title, code, file?,
 //   caption?, wide?, wrap? (prose that wraps) }; steps: true numbers them as one sequence. top and bottom crop the browser bar baked into
 //   the recording; the item's own srcis a poster cropped the same way.
-const CLINIC = '/projects/SmartClinic/optimized'
-const CLINIC_DEMO = '/projects/SmartClinic/readme/demo'
-const PULSE = '/projects/PulseTrack/optimized'
-const RAG = '/projects/RAG/optimized'
-const RAG_DEMO = '/projects/RAG/readme/demo'
-const SHAHABI = '/projects/Shahabi/optimized'
+const CLINIC = `${BASE}projects/SmartClinic/optimized`
+const CLINIC_DEMO = `${BASE}projects/SmartClinic/readme/demo`
+const PULSE = `${BASE}projects/PulseTrack/optimized`
+const RAG = `${BASE}projects/RAG/optimized`
+const RAG_DEMO = `${BASE}projects/RAG/readme/demo`
+const SHAHABI = `${BASE}projects/Shahabi/optimized`
+const EGOV = `${BASE}projects/Aitaroun/optimized`
 
 export const projects = [
   {
@@ -1676,39 +1685,87 @@ export const projects = [
     kind: 'Municipal e-governance',
     date: 'Aug 2024 – Apr 2025',
     preview: 'egov',
-    screenshot: null,
+    // Screenshots and the Electron / ~20 tables / 24+ transactions facts from the user (2026-12-28).
+    // Citizens' and mukhtars' names on the Requests screen are blurred: they may be real records.
+    screenshot: {
+      src: `${EGOV}/requests.webp`,
+      srcSet: `${EGOV}/requests-sm.webp 800w, ${EGOV}/requests.webp 1600w`,
+      width: 1600,
+      height: 812,
+      fit: 'contain',
+      background: '#4a6fa5',
+      alt: 'Aitaroun municipality app: the pending requests table with document types, dates and an Assign button on each row',
+    },
     repo: null,
+    demo: 'https://www.linkedin.com/posts/hasan-mawassi_civictech-softwaredevelopment-lebanon-ugcPost-7440412274046963712-ONRp/',
+    demoLabel: 'Watch the video on LinkedIn',
     tagline:
-      'Municipality management platform serving 12,000+ citizens, with fine-grained access control and automated official documents.',
+      'Desktop app for a municipality serving 12,000+ citizens: find a person, choose one of 24+ transactions, and print the official document already filled in.',
     problem:
-      'Citizen transactions and official documents at the municipality depended on manual paperwork, so each request took staff time to process.',
+      'Citizen transactions at the municipality depended on manual paperwork. Each official document was filled in by hand from the citizen’s details, so every request took staff time to process.',
     built:
-      'A municipality management platform with citizen and employee modules, role-based access down to individual fields, and official documents generated pre-filled as PDFs.',
-    // The CV names these technologies only. Add the frameworks and database here once confirmed.
-    stack: ['JWT', 'pdf-lib', 'Role-based access control'],
+      'An Electron desktop app that runs on the municipality’s laptop with its own PostgreSQL database of about 20 tables. Staff register citizens and link their families. To serve a request they search for the person by name or registry number and choose one of more than 24 transactions, and the official document comes out as a PDF, filled in and ready to print. Requests move from pending to sent, completed and delivered, each assigned to an employee, and every employee sees only the sections their permissions allow.',
+    features: [
+      {
+        title: 'Search, choose, print',
+        text: 'Find a person by name or registry number and choose a transaction. The official form opens with their details, the governorate, district and village filled in, ready to print as a PDF.',
+      },
+      {
+        title: 'More than 24 transactions',
+        text: 'Official documents such as a residence certificate, a dependant’s certificate, a good conduct certificate and a parent’s permission for a child to travel.',
+      },
+      {
+        title: 'Citizen register',
+        text: 'Each citizen’s personal details, registry and ID numbers and photo, with a spouse and children linked to the record.',
+      },
+      {
+        title: 'Request tracking',
+        text: 'Requests sit in pending, sent, completed and delivered tabs, and each one can be assigned to an employee.',
+      },
+      {
+        title: 'Staff permissions',
+        text: 'Each employee has a role, and every section of the app is set to show or hide for them, down to individual fields.',
+      },
+      {
+        title: 'On the office laptop',
+        text: 'The app, its API and its PostgreSQL database are installed together on the municipality’s laptop.',
+      },
+    ],
+    stack: ['Electron', 'React', 'Express.js', 'PostgreSQL','javascript' ,'JWT', 'pdf-lib', 'Role-based access control'],
     results: [
       { value: '12,000+', label: 'citizens served' },
       { value: '90%', label: 'less transaction processing time' },
       { value: '80%', label: 'less manual paperwork' },
     ],
     architecture: [
-      { name: 'Citizen and employee modules', detail: 'Full CRUD, with several addresses per person' },
+      { name: 'Desktop app', detail: 'Electron, installed on the municipality’s laptop' },
+      { name: 'Interface', detail: 'React, in Arabic, right to left' },
+      { name: 'API', detail: 'Express, with JSON Web Token sign-in' },
       { name: 'Access control', detail: 'Roles with page-level and field-level permissions' },
-      { name: 'Authentication', detail: 'JSON Web Tokens across every module' },
-      { name: 'Relational data model', detail: 'Citizens, employees and their addresses' },
-      { name: 'Official documents', detail: 'Pre-filled PDFs generated with pdf-lib' },
+      {
+        name: 'Data',
+        detail: 'PostgreSQL, about 20 tables: citizens and families, addresses, staff, mukhtars, witnesses, requests',
+      },
+      { name: 'Official documents', detail: '24+ transaction forms filled in and printed as PDFs with pdf-lib' },
     ],
     choices: [
-      { tech: 'JSON Web Tokens', why: 'One authentication method shared by every module of the platform.' },
+      {
+        tech: 'Electron',
+        why: 'The office gets a desktop app on its own laptop, with the database installed next to it.',
+      },
+      {
+        tech: 'Express + PostgreSQL',
+        why: 'A relational register: about 20 tables keep citizens, families, addresses and requests linked.',
+      },
+      { tech: 'JSON Web Tokens', why: 'One sign-in method shared by every module of the app.' },
       {
         tech: 'Page- and field-level permissions',
         why: 'Each role sees and edits only the pages and fields it is allowed to.',
       },
       {
-        tech: 'Relational data model',
-        why: 'Citizens, employees and their addresses stay linked in one reliable register.',
+        tech: 'pdf-lib',
+        why: 'Each transaction has its own official form, filled in from the records instead of typed by hand.',
       },
-      { tech: 'pdf-lib', why: 'Official documents come out filled in from the records instead of typed by hand.' },
     ],
     challenges: [
       {
@@ -1716,12 +1773,84 @@ export const projects = [
         text: 'Access is set per page and per field, so the same screen shows each member of staff only what their role allows.',
       },
       {
-        title: 'One citizen, several addresses',
-        text: 'Records support more than one address per person, so the register stays complete.',
+        title: 'Families in the register',
+        text: 'A citizen can have several addresses, and a spouse and children are linked to their record, so the register reflects whole families.',
       },
       {
         title: 'Paperwork that fills itself',
-        text: 'Official documents are generated pre-filled with pdf-lib, removing 80% of the manual paperwork.',
+        text: 'More than 24 official forms, each with its own layout, are filled in from the citizen’s record with pdf-lib and come out ready to print, removing 80% of the manual paperwork.',
+      },
+    ],
+    gallery: [
+      {
+        id: 'egov-app',
+        layout: 'viewer',
+        ratio: 1600 / 812,
+        items: [
+          {
+            title: 'New request',
+            caption:
+              'Search for a person by name or registry number and choose a transaction. The official form opens with the governorate, district and village already filled in.',
+            src: `${EGOV}/new-request.webp`,
+            srcSet: `${EGOV}/new-request-sm.webp 800w, ${EGOV}/new-request.webp 1600w`,
+            thumb: `${EGOV}/new-request-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'New request screen in Arabic: a search by name or registry number, a transaction picker, and an official Lebanese Republic form with Nabatieh, Bint Jbeil and Aitaroun filled in',
+          },
+          {
+            title: 'Requests',
+            caption:
+              'Requests waiting for action, with tabs for sent, completed and delivered. Each row shows the document, the date and a field to assign it to an employee. Names are blurred.',
+            src: `${EGOV}/requests.webp`,
+            srcSet: `${EGOV}/requests-sm.webp 800w, ${EGOV}/requests.webp 1600w`,
+            thumb: `${EGOV}/requests-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'Pending requests table in Arabic with document types such as a residence certificate and a travel permission, creation dates and an Assign button on each row, beside a sidebar of the app’s sections',
+          },
+          {
+            title: 'Add a person',
+            caption: 'A citizen’s details, with tabs to link a spouse and add children.',
+            src: `${EGOV}/add-person.webp`,
+            srcSet: `${EGOV}/add-person-sm.webp 800w, ${EGOV}/add-person.webp 1600w`,
+            thumb: `${EGOV}/add-person-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'Add person form in Arabic with name, parents’ names, registry number, date and place of birth, ID number, gender, marital status, blood type and nationality, and tabs for spouse and children',
+          },
+          {
+            title: 'Citizen record',
+            caption:
+              'A citizen’s record with photo and personal details, found by name or registry number, with Edit and Delete.',
+            src: `${EGOV}/citizen-record.webp`,
+            srcSet: `${EGOV}/citizen-record-sm.webp 800w, ${EGOV}/citizen-record.webp 1600w`,
+            thumb: `${EGOV}/citizen-record-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'Citizen record screen in Arabic with a search box, Edit and Delete buttons, a photo placeholder and personal details',
+          },
+          {
+            title: 'Add an employee',
+            caption: 'Name, ID, password and role, then each section of the app set to show or hide for this employee.',
+            src: `${EGOV}/employee.webp`,
+            srcSet: `${EGOV}/employee-sm.webp 800w, ${EGOV}/employee.webp 1600w`,
+            thumb: `${EGOV}/employee-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'Add employee form in Arabic with name, ID, password and role, above a permissions list where each section is set to show or hide',
+          },
+          {
+            title: 'Sign-in',
+            caption: 'Staff sign in with their ID and password.',
+            src: `${EGOV}/sign-in.webp`,
+            srcSet: `${EGOV}/sign-in-sm.webp 800w, ${EGOV}/sign-in.webp 1600w`,
+            thumb: `${EGOV}/sign-in-thumb.webp`,
+            width: 1600,
+            height: 812,
+            alt: 'Municipality sign-in screen in Arabic with ID and password fields',
+          },
+        ],
       },
     ],
   },
